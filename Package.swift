@@ -1,0 +1,21 @@
+// swift-tools-version: 5.9
+import PackageDescription
+
+let package = Package(
+    name: "TribeCore",
+    platforms: [
+        .iOS(.v17)
+    ],
+    products: [
+        .library(
+            name: "TribeCore",
+            targets: ["TribeCore"]
+        ),
+    ],
+    targets: [
+        .target(
+            name: "TribeCore",
+            path: "Sources/TribeCore"
+        ),
+    ]
+)
