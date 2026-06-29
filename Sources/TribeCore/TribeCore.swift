@@ -1,4 +1,4 @@
-// TribeCore — shared Swift code for tribe-ios and tribe-insta.
+// TribeCore — shared Swift code for tribe-twitter and tribe-insta.
 //
 // Public API is grouped by subsystem under this directory:
 //   - Crypto/        Identity, signing, key storage, backup file format

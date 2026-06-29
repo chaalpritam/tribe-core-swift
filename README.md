@@ -1,6 +1,6 @@
 # TribeCore
 
-Shared Swift package consumed by both Twitter-shaped (`tribe-ios`) and
+Shared Swift package consumed by both Twitter-shaped (`tribe-twitter`) and
 Instagram-shaped (`tribe-insta`) clients of the TribeEco decentralized
 social protocol. Sister monorepo: <https://github.com/chaalpritam/TribeEco>.
 
@@ -57,11 +57,11 @@ let envelope = try MessageSigner.sign(
 )
 ```
 
-## Why a separate repo and not a sub-target inside `tribe-ios`?
+## Why a separate repo and not a sub-target inside `tribe-twitter`?
 
-`tribe-ios` and `tribe-insta` are sibling submodules of the TribeEco
-monorepo. A sub-target inside `tribe-ios` would force `tribe-insta` to
-depend on the `tribe-ios` checkout location, which couples two
+`tribe-twitter` and `tribe-insta` are sibling submodules of the TribeEco
+monorepo. A sub-target inside `tribe-twitter` would force `tribe-insta` to
+depend on the `tribe-twitter` checkout location, which couples two
 otherwise-independent apps. A standalone package is cleaner — and lines
 up with how `tribe-sdk` (TypeScript) already lives as its own repo.
 
@@ -96,9 +96,9 @@ Xcode opens it as a normal SPM project: `open Package.swift`.
 | [tribe-er-server](../tribe-er-server) | Ephemeral Rollup sequencer — instant follows, batched L1 settlement every 10s |
 | [tribe-app](../tribe-app) | Next.js frontend — protocol-first reference client with multi-node failover |
 | [tribeapp.wtf](../tribeapp.wtf) | Consumer-facing web app + landing page at tribeapp.wtf — hyperlocal social built entirely on the protocol |
-| [tribe-ios](../tribe-ios) | Native SwiftUI iOS client (Twitter-shaped) — full read/write against hub + ER, NaCl-box DMs, BLAKE3 + ed25519 signing via Apple CryptoKit |
-| [tribe-insta](../tribe-insta) | Native SwiftUI iOS client (Instagram-shaped) — photo grid, stories, reels; same hub + envelope format as tribe-ios. Scaffolding stage — see `tribe-insta/PLAN.md` |
-| [tribe-core-swift](../tribe-core-swift) | Shared Swift package consumed by tribe-ios + tribe-insta — crypto (BLAKE3, NaCl box, ed25519 signing, BIP39, SolanaHD), backup file format, envelope signer. See `tribe-core-swift/MIGRATION.md` |
+| [tribe-twitter](../tribe-twitter) | Native SwiftUI iOS client (Twitter-shaped) — full read/write against hub + ER, NaCl-box DMs, BLAKE3 + ed25519 signing via Apple CryptoKit |
+| [tribe-insta](../tribe-insta) | Native SwiftUI iOS client (Instagram-shaped) — photo grid, stories, reels; same hub + envelope format as tribe-twitter. Scaffolding stage — see `tribe-insta/PLAN.md` |
+| [tribe-core-swift](../tribe-core-swift) | Shared Swift package consumed by tribe-twitter + tribe-insta — crypto (BLAKE3, NaCl box, ed25519 signing, BIP39, SolanaHD), backup file format, envelope signer. See `tribe-core-swift/MIGRATION.md` |
 | [homebrew-tap](../homebrew-tap) | Homebrew formulas: `brew install tribe` (hub + ER) and `brew install tribe-app` (demo UI) |
 
 ## License
