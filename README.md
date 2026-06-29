@@ -79,7 +79,7 @@ Xcode opens it as a normal SPM project: `open Package.swift`.
 - **Public API surface**: only types and methods called from outside the
   package are `public`. Internal helpers stay `internal` or `private`.
 - **Byte-for-byte compatibility**: BLAKE3 hashes, NaCl boxes, and signed
-  envelope bytes must match what `tribe-app` (TypeScript), `tribe-sdk`,
+  envelope bytes must match what `tribe-twitter-app` (TypeScript), `tribe-sdk`,
   and the Solana programs produce / verify. Don't refactor a `Blake3`
   buffer without re-running the test vectors in `Blake3.selfTest()`.
 - **No external dependencies**: everything runs on CryptoKit + the
@@ -94,12 +94,12 @@ Xcode opens it as a normal SPM project: `open Package.swift`.
 | [tribe-sdk](../tribe-sdk) | TypeScript SDK — DirectSolana and EphemeralRollup providers; clients for identity, tweets, DMs, profiles, channels, bookmarks, polls, events, tasks, crowdfunds, tips, search |
 | [tribe-hub](../tribe-hub) | Decentralized hub — signed-message storage + Solana indexer + gossip peer sync; REST + WebSocket APIs |
 | [tribe-er-server](../tribe-er-server) | Ephemeral Rollup sequencer — instant follows, batched L1 settlement every 10s |
-| [tribe-app](../tribe-app) | Next.js frontend — protocol-first reference client with multi-node failover |
+| [tribe-twitter-app](../tribe-twitter-app) | Next.js frontend — protocol-first reference client with multi-node failover |
 | [tribeapp.wtf](../tribeapp.wtf) | Consumer-facing web app + landing page at tribeapp.wtf — hyperlocal social built entirely on the protocol |
 | [tribe-twitter](../tribe-twitter) | Native SwiftUI iOS client (Twitter-shaped) — full read/write against hub + ER, NaCl-box DMs, BLAKE3 + ed25519 signing via Apple CryptoKit |
 | [tribe-insta](../tribe-insta) | Native SwiftUI iOS client (Instagram-shaped) — photo grid, stories, reels; same hub + envelope format as tribe-twitter. Scaffolding stage — see `tribe-insta/PLAN.md` |
 | [tribe-core-swift](../tribe-core-swift) | Shared Swift package consumed by tribe-twitter + tribe-insta — crypto (BLAKE3, NaCl box, ed25519 signing, BIP39, SolanaHD), backup file format, envelope signer. See `tribe-core-swift/MIGRATION.md` |
-| [homebrew-tap](../homebrew-tap) | Homebrew formulas: `brew install tribe` (hub + ER) and `brew install tribe-app` (demo UI) |
+| [homebrew-tap](../homebrew-tap) | Homebrew formulas: `brew install tribe` (hub + ER) and `brew install tribe-twitter-app` (demo UI) |
 
 ## License
 

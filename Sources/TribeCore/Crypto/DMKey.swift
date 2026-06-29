@@ -3,7 +3,7 @@ import CryptoKit
 
 /// Persistent x25519 keypair used for nacl.box DM encryption.
 ///
-/// Unlike tribe-app (which stores its DM keypair in sessionStorage and
+/// Unlike tribe-twitter-app (which stores its DM keypair in sessionStorage and
 /// loses it on tab close), iOS keeps the seed in the Keychain so the
 /// user can read past DMs after a relaunch / re-onboard with the same
 /// app key.

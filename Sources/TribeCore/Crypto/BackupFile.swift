@@ -2,8 +2,8 @@ import Foundation
 import CryptoKit
 import CommonCrypto
 
-/// Versioned account backup. Byte-for-byte compatible with tribe-app's
-/// `.tribe` / `.tribe.enc` format (see `tribe-app/src/lib/backup.ts`),
+/// Versioned account backup. Byte-for-byte compatible with tribe-twitter-app's
+/// `.tribe` / `.tribe.enc` format (see `tribe-twitter-app/src/lib/backup.ts`),
 /// so files exported here can be imported there and vice versa.
 ///
 /// Plain form: pretty-printed JSON of this struct.
@@ -51,7 +51,7 @@ public struct BackupFile: Codable, Equatable {
     public static let pbkdf2Iterations = 100_000
     public static let aesKeyLength = 32
 
-    /// Build a payload from in-memory state. tribe-app expects the
+    /// Build a payload from in-memory state. tribe-twitter-app expects the
     /// app-key secret as the 64-byte nacl ed25519 secretKey (seed ||
     /// pubkey), and the DM keypair as a JSON object of two 32-byte
     /// base64 strings.
@@ -91,7 +91,7 @@ public struct BackupFile: Codable, Equatable {
     // MARK: - Encoding / decoding
 
     /// JSON bytes of the plain (`.tribe`) form. Pretty-printed and
-    /// sorted-keys so diffs against tribe-app exports stay small.
+    /// sorted-keys so diffs against tribe-twitter-app exports stay small.
     public func encoded() throws -> Data {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
@@ -170,7 +170,7 @@ public struct BackupFile: Codable, Equatable {
         return try parseJSON(data)
     }
 
-    /// Heuristic from tribe-app: encrypted blobs are base64 (no
+    /// Heuristic from tribe-twitter-app: encrypted blobs are base64 (no
     /// leading `{`). Plain backups are JSON. Trying JSON.parse first
     /// is more reliable than relying on the file extension because
     /// users can rename `.tribe` ↔ `.tribe.enc` at will.
@@ -268,7 +268,7 @@ extension BackupFile {
             throw BackupError.invalidAppKey
         }
 
-        // DM key is optional — older tribe-app installs may not have
+        // DM key is optional — older tribe-twitter-app installs may not have
         // a per-TID slot if the user never opened DMs. Best-effort:
         // surface a decoding error only if the field is present but
         // malformed.
@@ -280,7 +280,7 @@ extension BackupFile {
         }
 
         // browserWallet is opaque on iOS — kept around so a later
-        // export reproduces a file that still works in tribe-app.
+        // export reproduces a file that still works in tribe-twitter-app.
         if let bw = data.browserWallet, !bw.isEmpty,
            let bwData = bw.data(using: .utf8) {
             try? KeychainStore.save(bwData, for: .browserWallet)
@@ -289,7 +289,7 @@ extension BackupFile {
         return (tid: tid, appKey: appKey, walletAddress: data.tidWallet)
     }
 
-    /// Pull the 32-byte x25519 seed out of either the tribe-app JSON
+    /// Pull the 32-byte x25519 seed out of either the tribe-twitter-app JSON
     /// envelope (`{"publicKey": b64, "secretKey": b64}`) or a raw
     /// base64 of the secret. The 64-byte form (legacy nacl secretKey
     /// = seed || pubkey) folds to the first 32 bytes.

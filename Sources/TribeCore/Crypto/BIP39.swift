@@ -4,7 +4,7 @@ import CommonCrypto
 
 /// BIP39 mnemonic helpers. Compatible with the standard English
 /// wordlist used by Phantom, Solflare, solana-keygen, and the npm
-/// `bip39` package that tribe-app depends on. Used by the iOS
+/// `bip39` package that tribe-twitter-app depends on. Used by the iOS
 /// seed-phrase sign-in flow to recover a Solana wallet from a 12 /
 /// 24-word phrase.
 public enum BIP39 {
@@ -28,7 +28,7 @@ public enum BIP39 {
         }
     }
 
-    /// Trim, lowercase, collapse whitespace. Matches tribe-app's
+    /// Trim, lowercase, collapse whitespace. Matches tribe-twitter-app's
     /// `normalizeMnemonic` so the same human input resolves to the
     /// same canonical phrase on both clients.
     public static func normalize(_ phrase: String) -> String {
@@ -99,7 +99,7 @@ public enum BIP39 {
         try validate(phrase)
         // The npm bip39 package NFKD-normalizes the mnemonic but not
         // the salt — match that so the derived seed equals what
-        // tribe-app / Phantom produce.
+        // tribe-twitter-app / Phantom produce.
         let normalized = normalize(phrase).decomposedStringWithCompatibilityMapping
         let saltBytes = Data(("mnemonic" + passphrase).utf8)
         return try pbkdf2HmacSHA512(

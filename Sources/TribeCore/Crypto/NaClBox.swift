@@ -7,7 +7,7 @@ import CryptoKit
 ///
 /// Why not CryptoKit's built-in AEAD? CryptoKit ships ChaCha20-Poly1305
 /// rather than XSalsa20-Poly1305, which means a ciphertext encrypted
-/// here would not decrypt on the tribe-app side and vice versa. To
+/// here would not decrypt on the tribe-twitter-app side and vice versa. To
 /// stay byte-compatible with the existing protocol we port the three
 /// pieces tweetnacl uses (Salsa20 core, XSalsa20 stream, Poly1305) and
 /// reuse CryptoKit only for the x25519 key agreement.

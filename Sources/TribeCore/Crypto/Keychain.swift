@@ -17,7 +17,7 @@ public enum KeychainStore {
         /// Opaque JSON of the Solana browser wallet (mnemonic + Solana
         /// secret) restored from a backup payload. iOS doesn't sign
         /// Solana transactions today, but we round-trip the field so
-        /// `Export` produces a file that still works in tribe-app.
+        /// `Export` produces a file that still works in tribe-twitter-app.
         case browserWallet = "tribe.browserWallet"
     }
 

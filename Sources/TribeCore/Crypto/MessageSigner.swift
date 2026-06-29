@@ -1,7 +1,7 @@
 import Foundation
 
 /// Builds a signed protocol envelope identical in shape to what
-/// `tribe-app/src/lib/messages.ts:submitTypedEnvelope` produces.
+/// `tribe-twitter-app/src/lib/messages.ts:submitTypedEnvelope` produces.
 ///
 /// Wire format the hub validates against:
 ///

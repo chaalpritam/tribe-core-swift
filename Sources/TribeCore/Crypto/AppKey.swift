@@ -30,7 +30,7 @@ public struct AppKey {
     /// Restore an app key from a base64-encoded ed25519 secret.
     /// Accepts both the 32-byte seed form (what iOS stores in the
     /// Keychain) and the 64-byte nacl `secretKey` form (seed || pubkey,
-    /// what tribe-app's backup payloads use) — the first 32 bytes are
+    /// what tribe-twitter-app's backup payloads use) — the first 32 bytes are
     /// the seed in both cases.
     public static func restore(seedBase64: String) throws -> AppKey {
         let trimmed = seedBase64.trimmingCharacters(in: .whitespacesAndNewlines)

@@ -3,7 +3,7 @@ import CryptoKit
 
 /// SLIP-0010 ed25519 HD derivation for Solana wallets, plus Base58
 /// address encoding. Matches what Phantom, Solflare, solana-keygen,
-/// and the `ed25519-hd-key` npm package (which tribe-app uses)
+/// and the `ed25519-hd-key` npm package (which tribe-twitter-app uses)
 /// produce from the same BIP39 seed at the same derivation path.
 public enum SolanaHD {
     /// Standard Solana derivation path. Account #0 is the first
