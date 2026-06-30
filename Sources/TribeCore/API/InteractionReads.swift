@@ -1,12 +1,8 @@
 import Foundation
 
-/// Per-user state read-backs: have I liked / bookmarked this tweet.
-/// Used by InteractionCache to populate the heart and bookmark icons
-/// on every visible post without hitting the hub once per card.
-///
-/// Trimmed port from tribe-twitter — drops `fetchMyPollVote` and
-/// `fetchMyEventRSVP` since polls and events aren't IG-shaped
-/// surfaces.
+/// Per-user state read-backs: have I reacted / bookmarked / voted /
+/// RSVPed. Each helper returns nil instead of throwing on 404 so the
+/// caller can default to 'unset' without juggling errors.
 public extension HubClient {
     // MARK: - Reactions
 
@@ -138,5 +134,53 @@ public extension HubClient {
     /// `/v1/users/:tid/restrictions` — hub-synced block + mute lists.
     func fetchRestrictions(_ tid: String) async throws -> RestrictionsResponse {
         try await get("v1/users/\(tid)/restrictions")
+    }
+
+    // MARK: - Per-poll vote
+
+    struct PollVote: Decodable {
+        public let optionIndex: Int
+        public let votedAt: Date?
+
+        enum CodingKeys: String, CodingKey {
+            case optionIndex = "option_index"
+            case votedAt = "voted_at"
+        }
+
+        public init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: CodingKeys.self)
+            self.optionIndex = try c.decode(Int.self, forKey: .optionIndex)
+            self.votedAt = try HubDecode.dateIfPresent(c, forKey: .votedAt)
+        }
+    }
+
+    /// Returns the TID's vote on a specific poll, or nil if they
+    /// haven't voted (hub returns 404).
+    func fetchMyPollVote(pollId: String, tid: String) async -> PollVote? {
+        try? await get("v1/polls/\(pollId)/vote/\(tid)")
+    }
+
+    // MARK: - Per-event RSVP
+
+    struct EventRSVP: Decodable {
+        public let status: String
+        public let rsvpedAt: Date?
+
+        enum CodingKeys: String, CodingKey {
+            case status
+            case rsvpedAt = "rsvped_at"
+        }
+
+        public init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: CodingKeys.self)
+            self.status = try c.decode(String.self, forKey: .status)
+            self.rsvpedAt = try HubDecode.dateIfPresent(c, forKey: .rsvpedAt)
+        }
+    }
+
+    /// Returns the TID's RSVP on a specific event, or nil if they
+    /// haven't RSVPed.
+    func fetchMyEventRSVP(eventId: String, tid: String) async -> EventRSVP? {
+        try? await get("v1/events/\(eventId)/rsvp/\(tid)")
     }
 }

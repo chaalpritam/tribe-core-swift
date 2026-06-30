@@ -9,7 +9,7 @@ what's deferred, and the open naming questions.
 | Phase | Scope | Status |
 |---|---|---|
 | 4.1 | `Crypto/` layer | **shipped in this repo** (commit `3f94ad6`) |
-| 4.2 | Wire `tribe-twitter` to consume `TribeCore` for crypto | not started |
+| 4.2 | Wire `tribe-twitter` to consume `TribeCore` (API/models in package; app cutover pending) | **API/models shipped** |
 | 4.3 | Wire `tribe-insta` to consume `TribeCore` for crypto | **done** (crypto + API + models) |
 | 4.4 | Extract `API/` layer (`HubClient`, `ERClient`, `Endpoints`, `Publish`) | **shipped** (tribe-insta cutover) |
 | 4.5 | Extract `Models/` layer (`Tweet`, `HubUser`, `Notification`, …) | **shipped** (tribe-insta cutover) |
@@ -18,6 +18,21 @@ The hard part for 4.2 / 4.3 is the Xcode build configuration (xcodegen
 `Project.yml` updates, importing the package, deleting the duplicated
 sources). It needs an Xcode build loop to verify — defer until the
 developer has Xcode in front of them.
+
+## What moved in Phase 4.2 (tribe-twitter API/models — package only)
+
+Twitter-shaped models and endpoints now live in TribeCore alongside the
+insta-shaped superset. The `tribe-twitter` app itself still carries local
+copies until the Xcode cutover (Phase 4.2 app wiring).
+
+| Area | Files |
+|---|---|
+| Models | `Poll.swift`, `Event.swift`, `TaskItem.swift`, `Crowdfund.swift`, `Tip.swift`, `Karma.swift`, `Activity.swift`; DM group types appended to `DM.swift` |
+| Shared reads | `fetchChannelFeed` added to `Endpoints.swift` |
+| Twitter reads | `TwitterEndpoints.swift` — channels, polls, events, tasks, crowdfunds, tips (incl. on-chain), karma, activity, search, DM groups |
+| Interaction reads | `fetchMyPollVote`, `fetchMyEventRSVP` added to `InteractionReads.swift` |
+| Shared writes | `retweet`/`unretweet`, internal `react`/`postRaw`, `numericIfFits()` in `Publish.swift` |
+| Twitter writes | `TwitterPublish.swift` — poll vote, RSVP, tasks, crowdfunds, tips, DM groups, channels |
 
 ## What moved in Phase 4.1 (Crypto)
 

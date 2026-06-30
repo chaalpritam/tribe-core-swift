@@ -59,6 +59,11 @@ public extension HubClient {
         return r.replies
     }
 
+    func fetchChannelFeed(_ channelId: String) async throws -> [Tweet] {
+        let res: TweetListResponse = try await get("v1/feed/channel/\(channelId)")
+        return res.tweets
+    }
+
     // MARK: - Users
 
     func fetchUsers(limit: Int = 50) async throws -> [HubUser] {

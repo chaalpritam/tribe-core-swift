@@ -222,15 +222,16 @@ public extension HubClient {
 
     // MARK: - Reactions
 
-    /// REACTION subtypes recognized by the hub. tribe-insta only uses
-    /// `like` (mapped from the heart button) — `retweet` exists in
-    /// tribe-twitter but doesn't have an IG-shaped surface here.
+    /// REACTION subtypes recognized by the hub. Matches the web client's
+    /// `ReactionSubtype` in tribe-twitter-app/src/lib/messages.ts.
     ///
     /// Note: REACTION_REMOVE on the hub clears EVERY reaction the user
-    /// has on a target regardless of subtype, but in this client only
-    /// like is ever sent so that's fine in practice.
+    /// has on a target regardless of subtype, so toggling off a retweet
+    /// also clears a like on the same tweet. Acceptable for v1 — matches
+    /// the web behavior.
     enum ReactionSubtype: Int {
         case like = 1
+        case retweet = 2
     }
 
     /// Like a post (REACTION_ADD with body.type = 1).
@@ -252,13 +253,32 @@ public extension HubClient {
         try await react(targetHash: hash, subtype: .like, add: false, as: appKey, tid: tid)
     }
 
-    /// Internal: build + submit a signed REACTION envelope. Wire body
-    /// shape is `{type: <subtype>, target_hash: <hash>}` — flat —
-    /// matching what the hub's submit.ts validates against. Subtype is
-    /// included on REMOVE too so the wire shape stays consistent even
-    /// though the hub ignores it on remove.
+    /// Retweet (REACTION_ADD with body.type = 2). Profile feeds project
+    /// retweeted tweets under the original's body with retweeted_by_*
+    /// metadata so the recipient can render an "X retweeted" header.
     @discardableResult
-    private func react(
+    func retweet(
+        hash: String,
+        as appKey: AppKey,
+        tid: String
+    ) async throws -> String {
+        try await react(targetHash: hash, subtype: .retweet, add: true, as: appKey, tid: tid)
+    }
+
+    @discardableResult
+    func unretweet(
+        hash: String,
+        as appKey: AppKey,
+        tid: String
+    ) async throws -> String {
+        try await react(targetHash: hash, subtype: .retweet, add: false, as: appKey, tid: tid)
+    }
+
+    /// Build + submit a signed REACTION envelope. Wire body shape is
+    /// `{type: <subtype>, target_hash: <hash>}` — flat — matching what
+    /// the hub's submit.ts validates against.
+    @discardableResult
+    func react(
         targetHash hash: String,
         subtype: ReactionSubtype,
         add: Bool,
@@ -378,10 +398,10 @@ public extension HubClient {
         return try await postRaw(path: "v1/dm/send", envelope: envelope)
     }
 
-    /// Internal — POST a signed envelope to a non-/v1/submit route
-    /// and return the raw response body so the caller can parse the
-    /// route-specific reply (e.g. the conversation_id for DM_SEND).
-    private func postRaw(path: String, envelope: Data) async throws -> Data {
+    /// POST a signed envelope to a non-/v1/submit route and return the
+    /// raw response body so the caller can parse the route-specific
+    /// reply (e.g. the conversation_id for DM_SEND).
+    func postRaw(path: String, envelope: Data) async throws -> Data {
         var request = URLRequest(url: baseURL.appendingPathComponent(path))
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
@@ -401,12 +421,14 @@ public extension HubClient {
 }
 
 private extension String {
-    /// Mirror of tribe-twitter's numericIfFitsInt — hub serializes BIGINT
-    /// TIDs as numbers when in safe range and strings otherwise.
-    func numericIfFitsInt() -> Any {
+    /// Hub serializes BIGINT TIDs as numbers when in safe range and
+    /// strings otherwise.
+    func numericIfFits() -> Any {
         if let n = Int64(self), abs(n) < 9_007_199_254_740_992 {
             return n
         }
         return self
     }
+
+    func numericIfFitsInt() -> Any { numericIfFits() }
 }
