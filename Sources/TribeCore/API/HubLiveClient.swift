@@ -16,6 +16,8 @@ public final class HubLiveClient: @unchecked Sendable {
     private var onEvent: (@Sendable (Event) -> Void)?
     private var hubBaseURL: URL?
 
+    public init() {}
+
     public func start(hubBaseURL: URL, onEvent: @escaping @Sendable (Event) -> Void) {
         queue.async {
             self.task?.cancel(with: .goingAway, reason: nil)
