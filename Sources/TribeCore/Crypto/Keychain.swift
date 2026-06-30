@@ -19,6 +19,9 @@ public enum KeychainStore {
         /// Solana transactions today, but we round-trip the field so
         /// `Export` produces a file that still works in tribe-twitter-app.
         case browserWallet = "tribe.browserWallet"
+        /// 32-byte ed25519 seed for the Solana custody wallet. Used to
+        /// sign ER follow/unfollow operations from mobile.
+        case custodyKeySeed = "tribe.custodyKey.seed"
     }
 
     public enum Error: Swift.Error {

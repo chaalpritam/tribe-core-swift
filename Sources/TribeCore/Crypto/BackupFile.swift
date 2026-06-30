@@ -279,11 +279,13 @@ extension BackupFile {
             try? KeychainStore.save(seed, for: .dmKeySeed)
         }
 
-        // browserWallet is opaque on iOS — kept around so a later
-        // export reproduces a file that still works in tribe-twitter-app.
+        // browserWallet carries the Solana custody secret for ER
+        // follow signing. Persist both the opaque JSON (for export
+        // round-trip) and the extracted seed.
         if let bw = data.browserWallet, !bw.isEmpty,
            let bwData = bw.data(using: .utf8) {
             try? KeychainStore.save(bwData, for: .browserWallet)
+            try? CustodyKey.adoptBrowserWalletJSON(bw)
         }
 
         return (tid: tid, appKey: appKey, walletAddress: data.tidWallet)
