@@ -93,6 +93,18 @@ public extension HubClient {
         return res.users
     }
 
+    /// `/v1/users/:tid/tagged` — photo posts by other authors that
+    /// include this TID in `mentions[]` (IG-shaped tagged tab).
+    func fetchTaggedPosts(
+        tid: String,
+        limit: Int = 50,
+        cursor: String? = nil
+    ) async throws -> FeedPage {
+        var query: [String: String] = ["limit": String(limit)]
+        if let cursor { query["cursor"] = cursor }
+        return try await get("v1/users/\(tid)/tagged", query: query)
+    }
+
     // MARK: - Notifications
 
     func fetchNotifications(_ tid: String, limit: Int = 50) async throws -> [TribeNotification] {

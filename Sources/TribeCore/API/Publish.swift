@@ -95,6 +95,7 @@ public extension HubClient {
         parentHash: String? = nil,
         channelId: String? = nil,
         embeds: [String]? = nil,
+        mentions: [String]? = nil,
         postKind: String? = nil,
         location: String? = nil,
         audioTitle: String? = nil
@@ -105,6 +106,7 @@ public extension HubClient {
         ]
         if let parentHash { body["parent_hash"] = parentHash }
         if let embeds, !embeds.isEmpty { body["embeds"] = embeds }
+        if let mentions, !mentions.isEmpty { body["mentions"] = mentions }
         if let postKind, !postKind.isEmpty { body["post_kind"] = postKind }
         if let location, !location.isEmpty { body["location"] = location }
         if let audioTitle, !audioTitle.isEmpty { body["audio_title"] = audioTitle }
