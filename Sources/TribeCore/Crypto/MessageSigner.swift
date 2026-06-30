@@ -126,4 +126,8 @@ public enum MessageType: Int {
     case storyAdd = 33
     /// Phase 3 — mark a story as viewed by the current TID.
     case storyView = 34
+    case blockAdd = 35
+    case blockRemove = 36
+    case muteAdd = 37
+    case muteRemove = 38
 }

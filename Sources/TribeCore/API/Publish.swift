@@ -293,6 +293,42 @@ public extension HubClient {
         return try await submit(envelope: envelope)
     }
 
+    // MARK: - Block / mute
+
+    @discardableResult
+    func blockUser(
+        targetTID: String,
+        as appKey: AppKey,
+        tid: String,
+        add: Bool
+    ) async throws -> String {
+        let type = add ? MessageType.blockAdd : MessageType.blockRemove
+        let envelope = try MessageSigner.sign(
+            type: type.rawValue,
+            tid: tid,
+            body: ["target_tid": targetTID],
+            appKey: appKey
+        )
+        return try await submit(envelope: envelope)
+    }
+
+    @discardableResult
+    func muteUser(
+        targetTID: String,
+        as appKey: AppKey,
+        tid: String,
+        add: Bool
+    ) async throws -> String {
+        let type = add ? MessageType.muteAdd : MessageType.muteRemove
+        let envelope = try MessageSigner.sign(
+            type: type.rawValue,
+            tid: tid,
+            body: ["target_tid": targetTID],
+            appKey: appKey
+        )
+        return try await submit(envelope: envelope)
+    }
+
     // MARK: - DMs
 
     /// Register our x25519 pubkey with the hub so other clients can

@@ -111,4 +111,32 @@ public extension HubClient {
             )
         }
     }
+
+    // MARK: - Block / mute
+
+    struct RestrictionRow: Decodable {
+        public let targetTid: String
+        public let restrictedAt: Date?
+
+        enum CodingKeys: String, CodingKey {
+            case targetTid = "target_tid"
+            case restrictedAt = "restricted_at"
+        }
+
+        public init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: CodingKeys.self)
+            self.targetTid = try HubDecode.bigInt(c, forKey: .targetTid)
+            self.restrictedAt = try HubDecode.dateIfPresent(c, forKey: .restrictedAt)
+        }
+    }
+
+    struct RestrictionsResponse: Decodable {
+        public let blocked: [RestrictionRow]
+        public let muted: [RestrictionRow]
+    }
+
+    /// `/v1/users/:tid/restrictions` — hub-synced block + mute lists.
+    func fetchRestrictions(_ tid: String) async throws -> RestrictionsResponse {
+        try await get("v1/users/\(tid)/restrictions")
+    }
 }
