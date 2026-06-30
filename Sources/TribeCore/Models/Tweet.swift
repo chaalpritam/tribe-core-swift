@@ -1,6 +1,6 @@
 import Foundation
 
-/// One row from `/v1/feed` / `/v1/tweets/:tid` / `/v1/feed/channel/:id`.
+/// One row from `/v1/feed` / `/v1/feed/:tid` / `/v1/feed/channel/:id`.
 ///
 /// `retweetedByTid` / `retweetedByUsername` / `retweetedAt` are only
 /// populated by `/v1/feed/:tid` (per-user profile feed), where the

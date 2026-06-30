@@ -42,15 +42,15 @@ public extension HubClient {
 
     func fetchTweets(tid: String? = nil) async throws -> [Tweet] {
         if let tid {
-            let res: TweetListResponse = try await get("v1/tweets/\(tid)")
+            let res: TweetListResponse = try await get("v1/feed/\(tid)")
             return res.tweets
         }
-        let res: TweetListResponse = try await get("v1/tweets")
+        let res: TweetListResponse = try await get("v1/feed")
         return res.tweets
     }
 
     func fetchTweet(hash: String) async throws -> Tweet {
-        try await get("v1/tweet/\(hash)")
+        try await get("v1/messages/\(hash)")
     }
 
     func fetchReplies(hash: String) async throws -> [Tweet] {
