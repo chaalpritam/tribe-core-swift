@@ -29,7 +29,9 @@ public enum KeychainStore {
         case decoding
     }
 
-    private static let service = "app.tribe.ios"
+    /// Keychain service namespace. Set to the app's bundle identifier
+    /// before any load/save (e.g. `app.tribe.twitter`).
+    public static var service = "app.tribe.ios"
 
     public static func save(_ data: Data, for key: Key) throws {
         var query: [String: Any] = [
