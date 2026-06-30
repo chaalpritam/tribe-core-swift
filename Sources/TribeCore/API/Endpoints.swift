@@ -40,9 +40,15 @@ public extension HubClient {
         return try await get("v1/feed", query: query)
     }
 
-    func fetchTweets(tid: String? = nil) async throws -> [Tweet] {
+    func fetchTweets(
+        tid: String? = nil,
+        postKind: String? = nil,
+        limit: Int = 100
+    ) async throws -> [Tweet] {
         if let tid {
-            let res: TweetListResponse = try await get("v1/feed/\(tid)")
+            var query: [String: String] = ["limit": String(limit)]
+            if let postKind, !postKind.isEmpty { query["post_kind"] = postKind }
+            let res: TweetListResponse = try await get("v1/feed/\(tid)", query: query)
             return res.tweets
         }
         let res: TweetListResponse = try await get("v1/feed")
