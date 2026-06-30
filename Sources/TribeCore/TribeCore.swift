@@ -2,8 +2,8 @@
 //
 // Public API is grouped by subsystem under this directory:
 //   - Crypto/        Identity, signing, key storage, backup file format
-//   - API/           (Phase 4.2) HubClient, ERClient, Endpoints
-//   - Models/        (Phase 4.2) Protocol wire types
+//   - Models/        Protocol wire types (HubUser, Tweet, …)
+//   - API/           HubClient, ERClient, endpoints, publish helpers
 //
 // See MIGRATION.md for the multi-phase rollout plan.
 

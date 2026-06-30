@@ -10,9 +10,9 @@ what's deferred, and the open naming questions.
 |---|---|---|
 | 4.1 | `Crypto/` layer | **shipped in this repo** (commit `3f94ad6`) |
 | 4.2 | Wire `tribe-twitter` to consume `TribeCore` for crypto | not started |
-| 4.3 | Wire `tribe-insta` to consume `TribeCore` for crypto | not started |
-| 4.4 | Extract `API/` layer (`HubClient`, `ERClient`, `Endpoints`, `Publish`) | not started |
-| 4.5 | Extract `Models/` layer (`Tweet`, `HubUser`, `Notification`, …) | not started |
+| 4.3 | Wire `tribe-insta` to consume `TribeCore` for crypto | **done** (crypto + API + models) |
+| 4.4 | Extract `API/` layer (`HubClient`, `ERClient`, `Endpoints`, `Publish`) | **shipped** (tribe-insta cutover) |
+| 4.5 | Extract `Models/` layer (`Tweet`, `HubUser`, `Notification`, …) | **shipped** (tribe-insta cutover) |
 
 The hard part for 4.2 / 4.3 is the Xcode build configuration (xcodegen
 `Project.yml` updates, importing the package, deleting the duplicated
